@@ -1,19 +1,13 @@
--- MySQL dump 10.13  Distrib 8.0.43, for Win64 (x86_64)
+-- MariaDB dump 10.19  Distrib 10.4.28-MariaDB, for osx10.10 (x86_64)
 --
--- Host: 127.0.0.1    Database: sistema_reservas_hotel
+-- Host: localhost    Database: sistema_reservas_hotel
 -- ------------------------------------------------------
--- Server version	5.5.5-10.4.32-MariaDB
-
-
-CREATE DATABASE IF NOT EXISTS sistema_reservas_hotel;
-USE sistema_reservas_hotel;
-
-
+-- Server version	10.4.28-MariaDB
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!50503 SET NAMES utf8 */;
+/*!40101 SET NAMES utf8mb4 */;
 /*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
 /*!40103 SET TIME_ZONE='+00:00' */;
 /*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
@@ -22,12 +16,20 @@ USE sistema_reservas_hotel;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
 --
+-- Current Database: `sistema_reservas_hotel`
+--
+
+CREATE DATABASE /*!32312 IF NOT EXISTS*/ `sistema_reservas_hotel` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci */;
+
+USE `sistema_reservas_hotel`;
+
+--
 -- Table structure for table `clientes`
 --
 
 DROP TABLE IF EXISTS `clientes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `clientes` (
   `idCliente` int(11) NOT NULL AUTO_INCREMENT,
   `nombre` varchar(50) NOT NULL,
@@ -57,7 +59,7 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `habitacion`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `habitacion` (
   `idHabitacion` int(11) NOT NULL AUTO_INCREMENT,
   `capacidad` int(11) NOT NULL,
@@ -66,7 +68,7 @@ CREATE TABLE `habitacion` (
   `precio` double NOT NULL,
   `estado` enum('Libre','Reservada','Ocupada') DEFAULT 'Libre',
   PRIMARY KEY (`idHabitacion`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -75,7 +77,7 @@ CREATE TABLE `habitacion` (
 
 LOCK TABLES `habitacion` WRITE;
 /*!40000 ALTER TABLE `habitacion` DISABLE KEYS */;
-INSERT INTO `habitacion` VALUES (1,2,'Doble','Estandar',30000,'Ocupada'),(2,3,'King','Lujo',50000,'Libre');
+INSERT INTO `habitacion` VALUES (1,2,'Doble','Estandar',30000,'Ocupada'),(2,3,'King','Lujo',50000,'Ocupada'),(4,2,'Doble','Estandar',18000,'Ocupada');
 /*!40000 ALTER TABLE `habitacion` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -85,7 +87,7 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `reportes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `reportes` (
   `idReporte` int(11) NOT NULL AUTO_INCREMENT,
   `tipo` enum('Reservas','Clientes','Habitaciones') NOT NULL,
@@ -109,7 +111,7 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `reserva`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `reserva` (
   `idReserva` int(11) NOT NULL AUTO_INCREMENT,
   `idUsuario` int(11) NOT NULL,
@@ -125,7 +127,7 @@ CREATE TABLE `reserva` (
   KEY `idCliente` (`idCliente`),
   CONSTRAINT `reserva_ibfk_1` FOREIGN KEY (`idUsuario`) REFERENCES `usuarios` (`idUsuario`) ON UPDATE CASCADE,
   CONSTRAINT `reserva_ibfk_2` FOREIGN KEY (`idCliente`) REFERENCES `clientes` (`idCliente`) ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -134,7 +136,7 @@ CREATE TABLE `reserva` (
 
 LOCK TABLES `reserva` WRITE;
 /*!40000 ALTER TABLE `reserva` DISABLE KEYS */;
-INSERT INTO `reserva` VALUES (6,4,1,'2025-11-04','2025-11-11','Confirmada',100,'2025-11-04 07:13:02',210000.00);
+INSERT INTO `reserva` VALUES (6,4,1,'2025-11-04','2025-11-11','Confirmada',100,'2025-11-04 07:13:02',210000.00),(7,8,1,'2025-11-06','2025-11-08','Confirmada',1500,'2025-11-06 17:07:37',125000.00),(8,8,2,'2025-11-06','2025-11-09','Confirmada',140000,'2025-11-06 17:08:41',54000.00);
 /*!40000 ALTER TABLE `reserva` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -144,7 +146,7 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `reserva_habitacion`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `reserva_habitacion` (
   `idReserva` int(11) NOT NULL,
   `idHabitacion` int(11) NOT NULL,
@@ -161,7 +163,7 @@ CREATE TABLE `reserva_habitacion` (
 
 LOCK TABLES `reserva_habitacion` WRITE;
 /*!40000 ALTER TABLE `reserva_habitacion` DISABLE KEYS */;
-INSERT INTO `reserva_habitacion` VALUES (6,1);
+INSERT INTO `reserva_habitacion` VALUES (6,1),(7,2),(8,4);
 /*!40000 ALTER TABLE `reserva_habitacion` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -171,7 +173,7 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `usuarios`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `usuarios` (
   `idUsuario` int(11) NOT NULL AUTO_INCREMENT,
   `username` varchar(50) NOT NULL,
@@ -179,7 +181,7 @@ CREATE TABLE `usuarios` (
   `rol` enum('Administrador','Recepcionista') NOT NULL,
   PRIMARY KEY (`idUsuario`),
   UNIQUE KEY `username` (`username`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -188,9 +190,13 @@ CREATE TABLE `usuarios` (
 
 LOCK TABLES `usuarios` WRITE;
 /*!40000 ALTER TABLE `usuarios` DISABLE KEYS */;
-INSERT INTO `usuarios` VALUES (4,'admin','$2a$10$sBJyQ3lKDluoKIVYZ.nnCODEyeuPaKVsX6mWs5kf6uW2qWtwTIN4O','Administrador'),(7,'recepcionista','$2a$10$.9uaB.uX3xTMCA.D4l0hMeJc8vDJ4EIdrrlCePP6RK4ZrJy2uZ6G6','Recepcionista');
+INSERT INTO `usuarios` VALUES (4,'admin','$2a$10$sBJyQ3lKDluoKIVYZ.nnCODEyeuPaKVsX6mWs5kf6uW2qWtwTIN4O','Administrador'),(7,'recepcionista','$2a$10$Rft0mJQtuno2WK3j36JoU.Y8EN89VZRwi9naWAXtX/zsQGyttGRUO','Recepcionista'),(8,'hola','$2a$10$ozzM3Kb72fALLY60B8nBYu96sHfX2i7ohe.L.srBlS1GRGvhP17/S','Administrador');
 /*!40000 ALTER TABLE `usuarios` ENABLE KEYS */;
 UNLOCK TABLES;
+
+--
+-- Dumping routines for database 'sistema_reservas_hotel'
+--
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -201,4 +207,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-11-05 11:19:26
+-- Dump completed on 2026-12-14 10:07:54
