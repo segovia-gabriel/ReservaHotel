@@ -86,6 +86,11 @@ public class DashboardController {
     }
 
     @FXML
+    private void mostrarReportes() {
+        cambiarVista("/com/segovia/reservahotel/reportes-view.fxml");
+    }
+
+    @FXML
     private void mostrarUsuarios() {
         cambiarVista("/com/segovia/reservahotel/usuarios-view.fxml");
     }
@@ -126,7 +131,6 @@ public class DashboardController {
             if (controller instanceof ReservasController) {
                 ((ReservasController) controller).setUsuarioLogueado(this.usuarioLogueado);
             }
-            // Podrías añadir más `instanceof` para otros controladores si lo necesitas
 
             mainContent.getChildren().setAll(vista);
         } catch (IOException e) {

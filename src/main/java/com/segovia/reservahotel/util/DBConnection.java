@@ -7,8 +7,8 @@ import java.sql.SQLException;
 public class DBConnection {
 
     private static final String URL = "jdbc:mysql://localhost:3306/sistema_reservas_hotel";
-    private static final String USER = "root"; // cambialo si usás otro usuario
-    private static final String PASSWORD = ""; // poné tu pass de MySQL
+    private static final String USER = "root"; // usuario por defecto de XAMPP
+    private static final String PASSWORD = ""; // XAMPP viene sin contraseña
 
     private static Connection connection = null;
 

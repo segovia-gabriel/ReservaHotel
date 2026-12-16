@@ -49,7 +49,7 @@ CREATE TABLE `clientes` (
 
 LOCK TABLES `clientes` WRITE;
 /*!40000 ALTER TABLE `clientes` DISABLE KEYS */;
-INSERT INTO `clientes` VALUES (1,'Juan','Pérez','12345678','3754123456','juanperez@gmail.com','Habitual'),(2,'María','López','23456789','3754987654','marialopez@gmail.com','Ocasional');
+INSERT INTO `clientes` VALUES (1,'Juan','Perez','12345678','3754123456','juanperez@gmail.com','Habitual'),(2,'Maria','Lopez','23456789','3754987654','marialopez@gmail.com','Ocasional');
 /*!40000 ALTER TABLE `clientes` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -68,7 +68,7 @@ CREATE TABLE `habitacion` (
   `precio` double NOT NULL,
   `estado` enum('Libre','Reservada','Ocupada') DEFAULT 'Libre',
   PRIMARY KEY (`idHabitacion`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -77,32 +77,8 @@ CREATE TABLE `habitacion` (
 
 LOCK TABLES `habitacion` WRITE;
 /*!40000 ALTER TABLE `habitacion` DISABLE KEYS */;
-INSERT INTO `habitacion` VALUES (1,2,'Doble','Estandar',30000,'Ocupada'),(2,3,'King','Lujo',50000,'Ocupada'),(4,2,'Doble','Estandar',18000,'Ocupada');
+INSERT INTO `habitacion` VALUES (1,2,'Doble','Estandar',30000,'Libre'),(2,3,'King','Lujo',50000,'Libre'),(4,2,'Doble','Estandar',18000,'Libre');
 /*!40000 ALTER TABLE `habitacion` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
--- Table structure for table `reportes`
---
-
-DROP TABLE IF EXISTS `reportes`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `reportes` (
-  `idReporte` int(11) NOT NULL AUTO_INCREMENT,
-  `tipo` enum('Reservas','Clientes','Habitaciones') NOT NULL,
-  `fechaGeneracion` date NOT NULL DEFAULT curdate(),
-  PRIMARY KEY (`idReporte`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `reportes`
---
-
-LOCK TABLES `reportes` WRITE;
-/*!40000 ALTER TABLE `reportes` DISABLE KEYS */;
-/*!40000 ALTER TABLE `reportes` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -122,12 +98,14 @@ CREATE TABLE `reserva` (
   `abono` double DEFAULT 0,
   `fechaCreacion` datetime NOT NULL DEFAULT current_timestamp(),
   `precioTotal` decimal(10,2) NOT NULL DEFAULT 0.00,
+  `llegadaReal` datetime DEFAULT NULL,
+  `salidaReal` datetime DEFAULT NULL,
   PRIMARY KEY (`idReserva`),
   KEY `idUsuario` (`idUsuario`),
   KEY `idCliente` (`idCliente`),
   CONSTRAINT `reserva_ibfk_1` FOREIGN KEY (`idUsuario`) REFERENCES `usuarios` (`idUsuario`) ON UPDATE CASCADE,
   CONSTRAINT `reserva_ibfk_2` FOREIGN KEY (`idCliente`) REFERENCES `clientes` (`idCliente`) ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -136,7 +114,7 @@ CREATE TABLE `reserva` (
 
 LOCK TABLES `reserva` WRITE;
 /*!40000 ALTER TABLE `reserva` DISABLE KEYS */;
-INSERT INTO `reserva` VALUES (6,4,1,'2025-11-04','2025-11-11','Confirmada',100,'2025-11-04 07:13:02',210000.00),(7,8,1,'2025-11-06','2025-11-08','Confirmada',1500,'2025-11-06 17:07:37',125000.00),(8,8,2,'2025-11-06','2025-11-09','Confirmada',140000,'2025-11-06 17:08:41',54000.00);
+INSERT INTO `reserva` VALUES (6,4,1,'2025-11-04','2025-11-11','Confirmada',100,'2025-11-04 07:13:02',210000.00,'2025-11-04 14:00:00','2025-11-11 10:00:00'),(7,8,1,'2025-11-06','2025-11-08','Confirmada',1500,'2025-11-06 17:07:37',125000.00,'2025-11-06 14:00:00','2025-11-08 10:00:00'),(8,8,2,'2025-11-06','2025-11-09','Confirmada',54000,'2025-11-06 17:08:41',54000.00,'2025-11-06 14:00:00','2025-11-09 10:00:00'),(10,4,1,'2025-12-01','2025-12-03','Confirmada',36000,'2026-12-15 18:15:36',36000.00,'2025-12-01 14:00:00','2025-12-03 10:00:00'),(11,4,1,'2025-12-05','2025-12-08','Confirmada',90000,'2026-12-15 18:15:36',90000.00,'2025-12-05 14:00:00','2025-12-08 10:00:00');
 /*!40000 ALTER TABLE `reserva` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -153,7 +131,7 @@ CREATE TABLE `reserva_habitacion` (
   PRIMARY KEY (`idReserva`,`idHabitacion`),
   KEY `idHabitacion` (`idHabitacion`),
   CONSTRAINT `reserva_habitacion_ibfk_1` FOREIGN KEY (`idReserva`) REFERENCES `reserva` (`idReserva`) ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT `reserva_habitacion_ibfk_2` FOREIGN KEY (`idHabitacion`) REFERENCES `habitacion` (`idHabitacion`) ON DELETE CASCADE ON UPDATE CASCADE
+  CONSTRAINT `reserva_habitacion_ibfk_2` FOREIGN KEY (`idHabitacion`) REFERENCES `habitacion` (`idHabitacion`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -163,7 +141,7 @@ CREATE TABLE `reserva_habitacion` (
 
 LOCK TABLES `reserva_habitacion` WRITE;
 /*!40000 ALTER TABLE `reserva_habitacion` DISABLE KEYS */;
-INSERT INTO `reserva_habitacion` VALUES (6,1),(7,2),(8,4);
+INSERT INTO `reserva_habitacion` VALUES (6,1),(7,2),(8,4),(10,4),(11,1);
 /*!40000 ALTER TABLE `reserva_habitacion` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -207,4 +185,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-14 10:07:54
+-- Dump completed on 2026-12-16  9:02:34

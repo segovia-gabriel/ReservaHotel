@@ -8,8 +8,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
 
 public class ClientesController {
@@ -68,6 +66,9 @@ public class ClientesController {
                     if (newSelection != null) {
                         clienteSeleccionado = newSelection;
                         cargarDatosFormulario(clienteSeleccionado);
+                    } else {
+                        // Si se deselecciona la fila, se limpia el formulario
+                        onLimpiar();
                     }
                 });
     }
@@ -111,8 +112,11 @@ public class ClientesController {
             actualizarDatosClienteDesdeFormulario(nuevo);
             exito = clienteDAO.insertar(nuevo);
         } else {
-            actualizarDatosClienteDesdeFormulario(clienteSeleccionado);
-            exito = clienteDAO.actualizar(clienteSeleccionado);
+            // Se guarda una copia para no modificar la fila de la tabla si falla
+            Cliente editado = new Cliente();
+            editado.setIdCliente(clienteSeleccionado.getIdCliente());
+            actualizarDatosClienteDesdeFormulario(editado);
+            exito = clienteDAO.actualizar(editado);
         }
 
         if (exito) {
@@ -182,7 +186,12 @@ public class ClientesController {
     private void mostrarAlerta(Alert.AlertType type, String title, String message) {
         Alert alert = new Alert(type);
         alert.setTitle(title);
-        alert.setHeaderText("Por favor, corrija los siguientes errores:");
+        // El encabezado de errores va solo en advertencias y errores
+        if (type == Alert.AlertType.ERROR || type == Alert.AlertType.WARNING) {
+            alert.setHeaderText("Por favor, corrija los siguientes errores:");
+        } else {
+            alert.setHeaderText(null);
+        }
         alert.setContentText(message);
         alert.showAndWait();
     }

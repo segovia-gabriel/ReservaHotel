@@ -59,6 +59,9 @@ public class HabitacionesController {
                     if (newSelection != null) {
                         habitacionSeleccionada = newSelection;
                         cargarDatosFormulario(habitacionSeleccionada);
+                    } else {
+                        // Si se deselecciona la fila, se limpia el formulario
+                        onLimpiar();
                     }
                 });
     }
@@ -108,8 +111,11 @@ public class HabitacionesController {
             nueva.setEstado("Libre"); // Nueva habitación siempre está libre
             exito = habitacionDAO.insertar(nueva);
         } else {
-            actualizarDatosHabitacionDesdeFormulario(habitacionSeleccionada);
-            exito = habitacionDAO.actualizar(habitacionSeleccionada);
+            // Se guarda una copia para no modificar la fila de la tabla si falla
+            Habitacion editada = new Habitacion();
+            editada.setIdHabitacion(habitacionSeleccionada.getIdHabitacion());
+            actualizarDatosHabitacionDesdeFormulario(editada);
+            exito = habitacionDAO.actualizar(editada);
         }
 
         if (exito) {
@@ -159,7 +165,8 @@ public class HabitacionesController {
 
     private void cargarDatosFormulario(Habitacion habitacion) {
         txtCapacidad.setText(String.valueOf(habitacion.getCapacidad()));
-        txtPrecio.setText(String.format("%.2f", habitacion.getPrecio()));
+        // con punto decimal, para que Double.parseDouble lo pueda leer
+        txtPrecio.setText(String.valueOf(habitacion.getPrecio()));
         cbTipoCama.setValue(habitacion.getTipoDeCama());
         cbCaracteristica.setValue(habitacion.getCaracteristicas());
     }
@@ -174,7 +181,12 @@ public class HabitacionesController {
     private void mostrarAlerta(Alert.AlertType type, String title, String message) {
         Alert alert = new Alert(type);
         alert.setTitle(title);
-        alert.setHeaderText("Por favor, corrija los siguientes errores:");
+        // El encabezado de errores va solo en advertencias y errores
+        if (type == Alert.AlertType.ERROR || type == Alert.AlertType.WARNING) {
+            alert.setHeaderText("Por favor, corrija los siguientes errores:");
+        } else {
+            alert.setHeaderText(null);
+        }
         alert.setContentText(message);
         alert.showAndWait();
     }

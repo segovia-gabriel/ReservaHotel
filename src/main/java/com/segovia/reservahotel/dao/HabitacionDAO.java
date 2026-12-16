@@ -50,15 +50,7 @@ public class HabitacionDAO {
              ResultSet rs = st.executeQuery(sql)) {
 
             while (rs.next()) {
-                Habitacion h = new Habitacion(
-                        rs.getInt("idHabitacion"),
-                        rs.getInt("capacidad"),
-                        rs.getString("tipoDeCama"),
-                        rs.getString("caracteristicas"),
-                        rs.getDouble("precio"),
-                        rs.getString("estado")
-                );
-                lista.add(h);
+                lista.add(mapearHabitacion(rs));
             }
 
         } catch (SQLException e) {
@@ -99,9 +91,11 @@ public class HabitacionDAO {
         return false;
     }
 
-    public List<Habitacion> listarHabitacionesDisponibles(LocalDate fechaInicio, LocalDate fechaFin) {
+    public List<Habitacion> listarHabitacionesDisponibles(LocalDate fechaInicio, LocalDate fechaFin, String tipo) {
         List<Habitacion> lista = new ArrayList<>();
-        String sql = "SELECT * FROM habitacion h WHERE h.idHabitacion NOT IN (" +
+        // "? IS NULL OR ..." deja pasar todas las habitaciones cuando no se eligió un tipo
+        String sql = "SELECT * FROM habitacion h WHERE (? IS NULL OR h.caracteristicas = ?) " +
+                     "AND h.idHabitacion NOT IN (" +
                      "  SELECT rh.idHabitacion FROM reserva_habitacion rh " +
                      "  JOIN reserva r ON rh.idReserva = r.idReserva " +
                      "  WHERE r.estado != 'Anulada' AND (" +
@@ -112,19 +106,14 @@ public class HabitacionDAO {
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
-            ps.setDate(1, Date.valueOf(fechaFin));
-            ps.setDate(2, Date.valueOf(fechaInicio));
+            ps.setString(1, tipo);
+            ps.setString(2, tipo);
+            ps.setDate(3, Date.valueOf(fechaFin));
+            ps.setDate(4, Date.valueOf(fechaInicio));
 
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
-                lista.add(new Habitacion(
-                        rs.getInt("idHabitacion"),
-                        rs.getInt("capacidad"),
-                        rs.getString("tipoDeCama"),
-                        rs.getString("caracteristicas"),
-                        rs.getDouble("precio"),
-                        rs.getString("estado")
-                ));
+                lista.add(mapearHabitacion(rs));
             }
         } catch (SQLException e) {
             e.printStackTrace();
@@ -132,13 +121,34 @@ public class HabitacionDAO {
         return lista;
     }
 
+    // Arma una Habitacion con la fila actual del ResultSet
+    private Habitacion mapearHabitacion(ResultSet rs) throws SQLException {
+        return new Habitacion(
+                rs.getInt("idHabitacion"),
+                rs.getInt("capacidad"),
+                rs.getString("tipoDeCama"),
+                rs.getString("caracteristicas"),
+                rs.getDouble("precio"),
+                rs.getString("estado")
+        );
+    }
+
     public void actualizarEstadosHabitacion() {
         String sqlSetLibres = "UPDATE habitacion SET estado = 'Libre'";
+
+        // Reservada: reserva no anulada, que no terminó y sin salida registrada
+        String sqlSetReservadas = "UPDATE habitacion h " +
+                "JOIN reserva_habitacion rh ON h.idHabitacion = rh.idHabitacion " +
+                "JOIN reserva r ON rh.idReserva = r.idReserva " +
+                "SET h.estado = 'Reservada' " +
+                "WHERE r.estado != 'Anulada' AND r.fechaFin >= CURDATE() AND r.salidaReal IS NULL";
+
+        // Ocupada: reserva confirmada, el cliente llegó y todavía no se fue
         String sqlSetOcupadas = "UPDATE habitacion h " +
                 "JOIN reserva_habitacion rh ON h.idHabitacion = rh.idHabitacion " +
                 "JOIN reserva r ON rh.idReserva = r.idReserva " +
                 "SET h.estado = 'Ocupada' " +
-                "WHERE CURDATE() BETWEEN r.fechaInicio AND r.fechaFin AND r.estado != 'Anulada'";
+                "WHERE r.estado = 'Confirmada' AND r.llegadaReal IS NOT NULL AND r.salidaReal IS NULL";
 
         try (Connection con = DBConnection.getConnection();
              Statement stmt = con.createStatement()) {
@@ -146,7 +156,8 @@ public class HabitacionDAO {
             if (con == null) return;
 
             stmt.executeUpdate(sqlSetLibres);
-            stmt.executeUpdate(sqlSetOcupadas);
+            stmt.executeUpdate(sqlSetReservadas);
+            stmt.executeUpdate(sqlSetOcupadas); // va al final: pisa a "Reservada" si corresponde
 
         } catch (SQLException e) {
             e.printStackTrace();

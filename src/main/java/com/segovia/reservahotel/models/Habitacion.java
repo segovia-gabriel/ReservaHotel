@@ -72,4 +72,18 @@ public class Habitacion {
     public String toString() {
         return "Hab. " + idHabitacion + " - " + caracteristicas + " - " + estado;
     }
+
+    // Dos habitaciones son iguales si tienen el mismo número
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Habitacion)) return false;
+        Habitacion otra = (Habitacion) o;
+        return idHabitacion == otra.idHabitacion;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(idHabitacion);
+    }
 }

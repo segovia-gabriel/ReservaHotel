@@ -111,7 +111,6 @@ public class UsuarioDAO {
             ps.setInt(1, id);
             return ps.executeUpdate() > 0;
         } catch (SQLIntegrityConstraintViolationException e) {
-            // si después querés, acá podés decir "no se puede borrar porque tiene reservas"
             e.printStackTrace();
         } catch (Exception e) {
             e.printStackTrace();

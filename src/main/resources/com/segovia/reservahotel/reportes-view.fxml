@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.segovia.reservahotel.controllers.ReportesController"
+      spacing="15" style="-fx-padding: 20;">
+
+    <Label text="Reporte: historial de habitaciones de un cliente habitual" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <ComboBox fx:id="cbCliente" promptText="Seleccionar cliente habitual" prefWidth="300"/>
+        <Button text="Generar reporte" onAction="#onGenerarReporte" style="-fx-background-color: #0e4c52; -fx-text-fill: white;"/>
+    </HBox>
+
+    <TableView fx:id="tablaHistorial" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colHabitacion" text="N° Habitación" prefWidth="100"/>
+            <TableColumn fx:id="colTipoCama" text="Tipo de cama" prefWidth="110"/>
+            <TableColumn fx:id="colCapacidad" text="Capacidad" prefWidth="90"/>
+            <TableColumn fx:id="colCaracteristicas" text="Características" prefWidth="120"/>
+            <TableColumn fx:id="colCliente" text="Cliente" prefWidth="180"/>
+            <TableColumn fx:id="colIngreso" text="Ingreso" prefWidth="150"/>
+            <TableColumn fx:id="colEgreso" text="Egreso" prefWidth="150"/>
+        </columns>
+        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+    </TableView>
+
+    <Label fx:id="lblResumen" style="-fx-font-size: 14px;"/>
+</VBox>

@@ -1,7 +1,6 @@
 package com.segovia.reservahotel.dao;
 
 import com.segovia.reservahotel.models.ReservaHabitacion;
-import com.segovia.reservahotel.util.DBConnection;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -9,18 +8,13 @@ import java.sql.SQLException;
 
 public class ReservaHabitacionDAO {
 
-    public boolean insertar(ReservaHabitacion rh) {
+    // Usa la conexión de ReservaDAO para formar parte de la misma transacción
+    public boolean insertar(Connection con, ReservaHabitacion rh) throws SQLException {
         String sql = "INSERT INTO reserva_habitacion (idReserva, idHabitacion) VALUES (?, ?)";
-        try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, rh.getIdReserva());
             ps.setInt(2, rh.getIdHabitacion());
             return ps.executeUpdate() > 0;
-
-        } catch (SQLException e) {
-            e.printStackTrace();
         }
-        return false;
     }
 }

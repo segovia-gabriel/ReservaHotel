@@ -12,7 +12,7 @@ public class Reserva {
     private String estado;
     private double abono;
     private LocalDateTime fechaCreacion;
-    private double precioTotal; // Nuevo campo
+    private double precioTotal;
 
     // Getters y Setters
 

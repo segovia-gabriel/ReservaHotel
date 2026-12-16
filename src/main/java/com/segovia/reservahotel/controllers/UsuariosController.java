@@ -49,6 +49,9 @@ public class UsuariosController {
                 txtUsername.setText(newSel.getUsername());
                 txtPassword.clear(); // No mostramos la contraseña
                 cbRol.setValue(newSel.getRol());
+            } else {
+                // Si se deselecciona la fila, se limpia el formulario
+                onNuevo();
             }
         });
     }
@@ -149,7 +152,6 @@ public class UsuariosController {
     private void mostrarAlerta(Alert.AlertType type, String title, String message) {
         Alert alert = new Alert(type);
         alert.setTitle(title);
-        // Condicionalmente establecer el headerText
         if (type == Alert.AlertType.ERROR || type == Alert.AlertType.WARNING) {
             alert.setHeaderText("Por favor, corrija los siguientes errores:");
         } else {

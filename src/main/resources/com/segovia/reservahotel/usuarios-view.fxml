@@ -36,6 +36,4 @@
         <Button text="Eliminar" onAction="#onEliminar"/>
     </HBox>
 
-    <Label fx:id="lblMensaje" textFill="red"/>
-
 </VBox>

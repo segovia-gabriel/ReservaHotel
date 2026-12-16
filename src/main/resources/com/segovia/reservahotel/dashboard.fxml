@@ -37,6 +37,10 @@
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px;"
                     onAction="#mostrarReservas"/>
 
+            <Button fx:id="btnReportes" text="📊 Reportes" prefWidth="200"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px;"
+                    onAction="#mostrarReportes"/>
+
             <Button fx:id="btnUsuarios" text="🔑 Usuarios" prefWidth="200"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px;"
                     onAction="#mostrarUsuarios"/>

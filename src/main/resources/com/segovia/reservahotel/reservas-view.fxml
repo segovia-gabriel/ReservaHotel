@@ -11,6 +11,8 @@
 
     <Label text="Gestión de Reservas" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
 
+    <TextField fx:id="txtBuscar" promptText="Buscar por nombre o apellido del pasajero..."/>
+
     <!-- Tabla de Gestión de Reservas -->
     <TableView fx:id="tablaReservas" prefHeight="250" VBox.vgrow="ALWAYS">
         <columns>
@@ -19,6 +21,7 @@
             <TableColumn fx:id="colFechaInicio" text="Llegada" prefWidth="120"/>
             <TableColumn fx:id="colFechaFin" text="Salida" prefWidth="120"/>
             <TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/>
+            <TableColumn fx:id="colEstadia" text="Estadía" prefWidth="130"/>
             <TableColumn fx:id="colAbono" text="Abono ($)" prefWidth="100"/>
             <TableColumn fx:id="colPrecioTotal" text="Precio Total ($)" prefWidth="120"/>
         </columns>
@@ -28,6 +31,8 @@
     <!-- Botones de Acción para la Tabla -->
     <HBox spacing="10" alignment="CENTER_RIGHT">
         <Button text="Confirmar Pago" onAction="#onConfirmarPago" style="-fx-background-color: #2ecc71; -fx-text-fill: white;"/>
+        <Button text="Registrar Llegada" onAction="#onRegistrarLlegada" style="-fx-background-color: #16a085; -fx-text-fill: white;"/>
+        <Button text="Registrar Salida" onAction="#onRegistrarSalida" style="-fx-background-color: #8e44ad; -fx-text-fill: white;"/>
         <Button text="Anular Reserva" onAction="#onAnularReserva" style="-fx-background-color: #f39c12; -fx-text-fill: white;"/>
         <Button text="Borrar Reserva" onAction="#onBorrarReserva" style="-fx-background-color: #c0392b; -fx-text-fill: white;"/>
         <Button text="Limpiar Formulario" onAction="#onLimpiarFormulario" style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
@@ -52,6 +57,7 @@
     </GridPane>
 
     <HBox spacing="10" alignment="CENTER_LEFT">
+        <ComboBox fx:id="cbTipoHabitacion" prefWidth="160"/>
         <ComboBox fx:id="cbHabitacion" promptText="Habitaciones Libres" prefWidth="200"/>
         <Button text="Añadir Habitación" onAction="#onAgregarHabitacion" style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
     </HBox>
